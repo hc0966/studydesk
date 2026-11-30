@@ -4,6 +4,8 @@
 
 > 课程要求：最终只提交 GitHub 项目地址，但提交者必须是仓库所有者。请把仓库建在自己的账号下，不要推到同学或他人的仓库。
 
+> **本目录的当前状态**：`studydesk/` 已经初始化 Git，`main` 分支上有 6 个本地提交。如果 `.git` 目录仍在，请直接跳到第 4 节创建远程仓库并推送，不要重复第 2–3 节。只有拿到不含 `.git` 的副本时，才需要从零初始化。
+
 ---
 
 ## 1. 提交前检查
@@ -63,22 +65,30 @@ cd "C:\path\to\studydesk"
 
 ### 2.2 配置作者信息
 
-只配置一次即可：
+当前仓库的本地提交作者是 `何晨 <hechen@users.noreply.github.com>`。如果这就是你的 GitHub 邮箱，可以跳过本节；如果不是，先配置自己的信息：
 
 ```powershell
-git config --global user.name "何晨"
-git config --global user.email "你的GitHub邮箱@example.com"
+git config user.name "何晨"
+git config user.email "你的GitHub邮箱@example.com"
 ```
 
 `user.name` 建议与 GitHub 显示名一致；`user.email` 建议使用 GitHub 账号的主邮箱，这样提交记录才会关联到你的头像。
 
+提交已经产生时，推送前可以把 6 个提交的作者统一改成新配置（会重写提交哈希，但尚未推送，没有影响）：
+
+```powershell
+git rebase -r --root --exec "git commit --amend --no-edit --reset-author"
+```
+
 检查：
 
 ```powershell
-git config --global --list
+git config --list --show-origin
 ```
 
-### 2.3 初始化并查看状态
+### 2.3 初始化并查看状态（仅当没有 `.git` 时）
+
+如果当前目录已经有 `.git`，跳过本节，直接看第 4 节。
 
 ```powershell
 git init
@@ -86,18 +96,31 @@ git branch -M main
 git status
 ```
 
-`git status` 中不应出现 `data/studydesk.db`、`bin/`、`exports/`。如果出现，先检查 `.gitignore` 是否被误删。
+`git status` 中不应出现 `data/studydesk.db`、`bin/`、`exports/*.csv`；`data/.gitkeep` 和 `exports/.gitkeep` 应被跟踪。如果出现运行时文件，先检查 `.gitignore` 是否被误删。
 
 ---
 
 ## 3. 建议的提交历史
 
-一次把所有文件塞进一个 `init` 提交也能交，但**分逻辑提交**更能体现开发过程。可以按下面顺序提交：
+当前仓库已经完成下面 6 个提交，本节仅用于「从零重建」或检查提交分组，不需要再次执行。一次把所有文件塞进一个 `init` 提交也能交，但**分逻辑提交**更能体现开发过程。
+
+当前实际的 6 个提交：
+
+```text
+8c7d2df chore: add Eclipse project, dependencies and build scripts
+4065231 feat: add task model, SQLite schema and DAO layer
+72b3d5f feat: add task, timer, statistics and CSV services
+283ebe7 feat: add Swing user interface and demo data
+f16b4b7 test: add unit tests for model, services and utilities
+a6b89b6 docs: add report, testing guide, references and screenshots
+```
+
+如果需要从零重建，可以按下面顺序提交：
 
 ### 提交 1：工程骨架与构建脚本
 
 ```powershell
-git add .project .classpath .settings .gitignore build.ps1 run.ps1 test.ps1 lib sql
+git add .project .classpath .settings .gitattributes .gitignore build.ps1 run.ps1 test.ps1 build.cmd run.cmd test.cmd lib sql
 git commit -m "chore: add Eclipse project, dependencies and build scripts"
 ```
 
@@ -119,21 +142,21 @@ git commit -m "feat: add task, timer, statistics and CSV services"
 
 ```powershell
 git add src/com/studydesk/App.java src/com/studydesk/DemoData.java src/com/studydesk/ui
-git commit -m "feat: build Swing task, pomodoro and statistics UI"
+git commit -m "feat: add Swing user interface and demo data"
 ```
 
 ### 提交 5：测试
 
 ```powershell
 git add test
-git commit -m "test: add 26 JUnit 5 tests for core logic"
+git commit -m "test: add unit tests for model, services and utilities"
 ```
 
 ### 提交 6：文档与截图
 
 ```powershell
 git add README.md LICENSE docs screenshots data/.gitkeep exports/.gitkeep
-git commit -m "docs: add README, report, testing and submission guides"
+git commit -m "docs: add report, testing guide, references and screenshots"
 ```
 
 > 如果某一步的 `git add` 报「pathspec did not match」，说明该路径还没有文件或拼写不一致。先用 `Get-ChildItem` 确认，不要跳过。
@@ -213,7 +236,7 @@ gh repo create studydesk --public --source=. --remote=origin --push
 cd $env:TEMP
 git clone https://github.com/<你的用户名>/studydesk.git studydesk-check
 cd studydesk-check
-.\test.ps1
+.\test.cmd
 ```
 
 如果干净克隆也能通过 26 个测试，说明仓库没有漏提交关键文件。
