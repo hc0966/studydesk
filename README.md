@@ -4,6 +4,10 @@
 
 StudyDesk 是 Java 程序设计课程的期末个人项目。它不依赖数据库服务器，也不需要登录或联网：所有数据保存在本机的 SQLite 文件中，打开程序即可使用。
 
+- 项目地址：<https://github.com/hc0966/studydesk>
+- 作者：何晨
+- 许可证：MIT
+
 ![任务管理界面](screenshots/01-tasks.png)
 
 ## 目录

@@ -180,18 +180,18 @@ git commit -m "docs: add report, testing guide, references and screenshots"
 创建后页面会显示仓库地址，例如：
 
 ```text
-https://github.com/<你的用户名>/studydesk.git
+https://github.com/hc0966/studydesk.git
 ```
 
 ### 4.2 关联远程仓库并推送
 
 ```powershell
-git remote add origin https://github.com/<你的用户名>/studydesk.git
+git remote add origin https://github.com/hc0966/studydesk.git
 git remote -v
 git push -u origin main
 ```
 
-把 `<你的用户名>` 替换成实际用户名。`git remote -v` 应显示 `fetch` 和 `push` 两行，且地址正确。
+`git remote -v` 应显示 `fetch` 和 `push` 两行，且地址为 `https://github.com/hc0966/studydesk.git`。
 
 ### 4.3 认证方式
 
@@ -217,7 +217,7 @@ gh repo create studydesk --public --source=. --remote=origin --push
 
 ## 5. 推送后检查
 
-打开 `https://github.com/<你的用户名>/studydesk`，逐项确认：
+打开 `https://github.com/hc0966/studydesk`，逐项确认：
 
 - [ ] 仓库所有者是你本人；
 - [ ] 首页 README 正常渲染，三张截图能显示；
@@ -234,7 +234,7 @@ gh repo create studydesk --public --source=. --remote=origin --push
 
 ```powershell
 cd $env:TEMP
-git clone https://github.com/<你的用户名>/studydesk.git studydesk-check
+git clone https://github.com/hc0966/studydesk.git studydesk-check
 cd studydesk-check
 .\test.cmd
 ```
@@ -256,7 +256,7 @@ git remote -v
 如果地址错误：
 
 ```powershell
-git remote set-url origin https://github.com/<你的用户名>/studydesk.git
+git remote set-url origin https://github.com/hc0966/studydesk.git
 ```
 
 ### 6.2 `src refspec main does not match any`
@@ -321,7 +321,7 @@ git commit --amend --reset-author --no-edit
 最终提交内容通常只需要：
 
 ```text
-https://github.com/<你的用户名>/studydesk
+https://github.com/hc0966/studydesk
 ```
 
 提交前再次确认：
