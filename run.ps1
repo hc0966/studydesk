@@ -30,4 +30,4 @@ $classpath = (Get-ChildItem $lib -Filter '*.jar' | ForEach-Object { $_.FullName 
 $appArgs = @()
 if ($Demo) { $appArgs += '--demo' }
 
-& (Join-Path $jdk 'bin\java.exe') -cp "$root\bin;$classpath" com.studydesk.App @appArgs
+& (Join-Path $jdk 'bin\java.exe') -cp "$root\bin;$classpath" studydesk.App @appArgs

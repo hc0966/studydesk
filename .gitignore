@@ -1,6 +1,5 @@
 # Eclipse / Java build output
 bin/
-test-bin/
 *.class
 
 # Runtime data (generated locally, never committed)
@@ -8,8 +7,6 @@ data/*.db
 data/*.db-journal
 data/*.db-wal
 data/*.db-shm
-exports/*
-!exports/.gitkeep
 
 # Local-only screenshot helper (not part of the app)
 .screenshot/
