@@ -80,7 +80,7 @@ SQLite 是一个嵌入式关系数据库，整个数据库就是一个文件，�
 
 | 类 | 职责 |
 | --- | --- |
-| `App` | 程序入口；设置外观、创建数据库、加载示例数据、打开主窗口 |
+| `App` | 程序入口；设置外观、创建空数据库、打开主窗口 |
 | `Task` | 任务数据类，保存一条任务的信息 |
 | `TaskStore` | 封装 SQLite 的连接和增删改查 |
 | `MainFrame` | 主窗口；任务表单、表格、按钮和事件处理 |
@@ -145,13 +145,10 @@ Swing 的事件处理在事件分发线程（EDT）中执行。如果在按钮�
 
 ### 5.1 程序入口
 
-`App` 负责初始化。它先设置 Nimbus 外观，再创建 `data` 目录和 `TaskStore`。如果启动参数包含 `--demo` 且数据库为空，就写入 6 条示例任务。
+`App` 负责初始化。它先设置 Nimbus 外观，再创建 `data` 目录和 `TaskStore`。程序不会预置任务，第一次打开时列表为空，用户自己添加。
 
 ```java
 TaskStore store = new TaskStore("data/studydesk.db");
-if (args.length > 0 && args[0].equals("--demo") && store.findAll().isEmpty()) {
-    addDemoData(store);
-}
 MainFrame frame = new MainFrame(store);
 frame.setVisible(true);
 ```
@@ -232,21 +229,21 @@ while (running && remainingSeconds > 0) {
 
 ```bat
 build.cmd
-run.cmd -Demo
+run.cmd
 ```
 
-`run.cmd -Demo` 会打开主窗口，并在数据库为空时添加 6 条示例任务。
+第一次运行时任务列表为空，需要点击「添加」自己创建任务。
 
 ### 6.3 界面结果
 
 ![StudyDesk 主界面](../screenshots/01-main.png)
 
-示例数据中共有 6 条任务，其中 3 条已完成。窗口上方是任务表单和操作按钮，中间是任务表格，下方是 25 分钟番茄钟。表格中可以看到任务标题、分类、优先级、截止日期和状态。
+首次启动时任务表格为空，窗口上方是任务表单和操作按钮，中间是任务表格，下方是 25 分钟番茄钟。用户添加任务后，表格会显示标题、分类、优先级、截止日期和状态。
 
 ### 6.4 已检查的操作
 
-- 程序可以正常启动，示例数据可以写入并显示；
-- 任务表格可以显示 6 条记录，状态列正确显示“待完成/已完成”；
+- 程序可以正常启动，首次打开时任务列表为空；
+- 任务表格、表单和番茄钟可以正常显示；
 - 数据库文件 `data/studydesk.db` 在第一次运行后自动创建；
 - 用临时数据库执行了增、查、改、切换完成状态、删除的冒烟测试，结果正常；
 - 关闭窗口后进程退出，没有残留的计时线程。
@@ -306,7 +303,7 @@ run.cmd -Demo
 
 | 文件 | 说明 |
 | --- | --- |
-| `src/studydesk/App.java` | 入口、外观、数据库初始化、示例数据 |
+| `src/studydesk/App.java` | 入口、外观、空数据库初始化 |
 | `src/studydesk/Task.java` | 任务数据类 |
 | `src/studydesk/TaskStore.java` | SQLite 增删改查 |
 | `src/studydesk/MainFrame.java` | 主窗口和事件处理 |

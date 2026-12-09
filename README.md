@@ -51,20 +51,14 @@ build.cmd
 run.cmd
 ```
 
-带示例数据启动：
-
-```bat
-run.cmd -Demo
-```
-
-`run.cmd -Demo` 只在数据库为空时添加 6 条示例任务，不会重复添加。
+第一次启动时任务列表是空的，需要自己点击「添加」创建任务。数据库文件会在第一次运行时自动生成。
 
 如果使用 PowerShell，也可以直接运行：
 
 ```powershell
 $env:JAVA_HOME = "C:\Program Files\Java\jdk-17"
 .\build.ps1
-.\run.ps1 -Demo
+.\run.ps1
 ```
 
 > 本项目自带 `build.cmd` / `run.cmd`，它们会调用同目录下的 `.ps1` 脚本。若系统禁止执行 PowerShell 脚本，请使用 `.cmd` 版本。
